@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+
+<style>
+.terminal { fill: #e8f0fa; stroke: #4a90d9; stroke-width: 2; }
+.process { fill: #ffffff; stroke: #333; stroke-width: 1.5; }
+.decision { fill: #fef9e7; stroke: #e67e22; stroke-width: 1.5; }
+.label { fill: #1a1a1a; font-family: "Microsoft YaHei", "SimHei", sans-serif; }
+.edgelabel { fill: #666; font-family: "Microsoft YaHei", "SimHei", sans-serif; }
+</style>
+
+
+<defs>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+  <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+</marker>
+<marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+  <polygon points="0 0, 10 3.5, 0 7" fill="#4a90d9"/>
+</marker>
+</defs>
+
+<rect width="100%" height="100%" fill="white"/>
+<ellipse cx="320" cy="28" rx="40" ry="20" class="terminal"/>
+<text x="320" y="32" class="label" text-anchor="middle" font-size="11">入口</text>
+<rect x="220" y="65" width="200" height="45" rx="6" class="process"/>
+<text x="320.0" y="84.5" class="label" text-anchor="middle" font-size="11">best←None</text>
+<text x="320.0" y="98.5" class="label" text-anchor="middle" font-size="11">best_cost←∞</text>
+<polygon points="320,110 450,145 320,180 190,145" class="decision"/>
+<text x="320" y="145" class="label" text-anchor="middle" font-size="11">遍历完所有</text>
+<text x="320" y="160" class="label" text-anchor="middle" font-size="11">电梯?</text>
+<rect x="160" y="215" width="160" height="50" rx="6" class="process"/>
+<text x="240.0" y="237.0" class="label" text-anchor="middle" font-size="11">计算代价</text>
+<text x="240.0" y="251.0" class="label" text-anchor="middle" font-size="11">estimate_cost()</text>
+<polygon points="320,260 430,295 320,330 210,295" class="decision"/>
+<text x="320" y="295" class="label" text-anchor="middle" font-size="11">cost < best_cost?</text>
+<rect x="450" y="280" width="160" height="40" rx="6" class="process"/>
+<text x="530.0" y="297.0" class="label" text-anchor="middle" font-size="11">best_cost←cost</text>
+<text x="530.0" y="311.0" class="label" text-anchor="middle" font-size="11">best←当前电梯</text>
+<polygon points="320,345 460,380 320,415 180,380" class="decision"/>
+<text x="320" y="380" class="label" text-anchor="middle" font-size="11">best_cost ≥</text>
+<text x="320" y="395" class="label" text-anchor="middle" font-size="11">W_REVERSE?</text>
+<rect x="120" y="460" width="140" height="45" rx="6" class="process"/>
+<text x="190.0" y="479.5" class="label" text-anchor="middle" font-size="11">返回 None</text>
+<text x="190.0" y="493.5" class="label" text-anchor="middle" font-size="11">(等待下一轮)</text>
+<rect x="460" y="460" width="150" height="45" rx="6" class="process"/>
+<text x="535.0" y="479.5" class="label" text-anchor="middle" font-size="11">add_target()</text>
+<text x="535.0" y="493.5" class="label" text-anchor="middle" font-size="11">assigned_to←no</text>
+<ellipse cx="320" cy="570" rx="50" ry="20" class="terminal"/>
+<text x="320" y="574" class="label" text-anchor="middle" font-size="11">返回 best</text>
+<line x1="320" y1="48" x2="320" y2="65" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="320" y1="110" x2="320" y2="128" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="320" y1="163" x2="320" y2="215" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="345" y="190" class="edgelabel" text-anchor="middle" font-size="11">N</text>
+<line x1="240" y1="265" x2="240" y2="128" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="210" y="200" class="edgelabel" text-anchor="middle" font-size="11">下一部</text>
+<text x="210" y="290" class="edgelabel" text-anchor="middle" font-size="11">N</text>
+<line x1="430" y1="295" x2="450" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="445" y="288" class="edgelabel" text-anchor="middle" font-size="11">Y</text>
+<text x="240" y="290" class="edgelabel" text-anchor="middle" font-size="11">N</text>
+<line x1="320" y1="180" x2="320" y2="380" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="360" y="330" class="edgelabel" text-anchor="middle" font-size="11">Y
+(循环结束)</text>
+<line x1="270" y1="380" x2="190" y2="460" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="220" y="425" class="edgelabel" text-anchor="middle" font-size="11">Y</text>
+<line x1="380" y1="380" x2="500" y2="460" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="440" y="425" class="edgelabel" text-anchor="middle" font-size="11">N</text>
+<line x1="190" y1="505" x2="290" y2="560" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="530" y1="505" x2="350" y2="560" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+</svg>

@@ -1,0 +1,122 @@
+{
+  "elevator_scheduler/audio.py": {
+    "source_sha256": "3e3db752d1d37209ddb11380494897a342544265030f7ab8a8ecf6d2f9d47d8d",
+    "release_sha256": "3e3db752d1d37209ddb11380494897a342544265030f7ab8a8ecf6d2f9d47d8d"
+  },
+  "elevator_scheduler/config.py": {
+    "source_sha256": "50ede064de05011b45571ee55acd6ce76212f539e9575e18f343e37bdb66a026",
+    "release_sha256": "50ede064de05011b45571ee55acd6ce76212f539e9575e18f343e37bdb66a026"
+  },
+  "elevator_scheduler/elevator.py": {
+    "source_sha256": "1f17997c6ab6cce1f25d600fee2a39b3140c04f1dbf39ef32fd8114467950fd5",
+    "release_sha256": "1f17997c6ab6cce1f25d600fee2a39b3140c04f1dbf39ef32fd8114467950fd5"
+  },
+  "elevator_scheduler/gui.py": {
+    "source_sha256": "4ed895306076c34c220245eeb9320620ab59fd700d75f9537033613f28cbb905",
+    "release_sha256": "4ed895306076c34c220245eeb9320620ab59fd700d75f9537033613f28cbb905"
+  },
+  "elevator_scheduler/main.py": {
+    "source_sha256": "603f40a5ed3829adb198c6d86a490a31190d2914d860342d6f90c58ac7789356",
+    "release_sha256": "603f40a5ed3829adb198c6d86a490a31190d2914d860342d6f90c58ac7789356"
+  },
+  "elevator_scheduler/models.py": {
+    "source_sha256": "3a26d01c7ec60f7c223db4eee6e85f7c2643b2f542fca304b55f93af9044aa85",
+    "release_sha256": "3a26d01c7ec60f7c223db4eee6e85f7c2643b2f542fca304b55f93af9044aa85"
+  },
+  "elevator_scheduler/scheduler.py": {
+    "source_sha256": "18ec221e790560507f37d4892e46b138c96bfe13d345341a0c671857860bfde9",
+    "release_sha256": "18ec221e790560507f37d4892e46b138c96bfe13d345341a0c671857860bfde9"
+  },
+  "elevator_scheduler/__init__.py": {
+    "source_sha256": "e18dcfa55c0fa8c70b0800451325ab774fdcc645b934af8b669cc9a314f03a51",
+    "release_sha256": "e18dcfa55c0fa8c70b0800451325ab774fdcc645b934af8b669cc9a314f03a51"
+  },
+  "elevator_scheduler/tests/test_elevator.py": {
+    "source_sha256": "f5577defc835f0ee66876b6e46163d6865388465f8f49364a876bec059e67ac2",
+    "release_sha256": "f5577defc835f0ee66876b6e46163d6865388465f8f49364a876bec059e67ac2"
+  },
+  "elevator_scheduler/tests/test_scheduler.py": {
+    "source_sha256": "297c1ba9fb6c6b22e37b4bf444f9fd1e3c1b12363ed6e11720e9d208f3319d89",
+    "release_sha256": "297c1ba9fb6c6b22e37b4bf444f9fd1e3c1b12363ed6e11720e9d208f3319d89"
+  },
+  "elevator_scheduler/tests/__init__.py": {
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "elevator_scheduler/web/app.py": {
+    "source_sha256": "0acd8984c3d874e84558ce11b6eab3a906450e70c81f016a12d41906a645d7aa",
+    "release_sha256": "0acd8984c3d874e84558ce11b6eab3a906450e70c81f016a12d41906a645d7aa"
+  },
+  "elevator_scheduler/web/observer.py": {
+    "source_sha256": "7f4e256e13225a08423a6c0a96f639204900a78974891257fef520f6382f5597",
+    "release_sha256": "7f4e256e13225a08423a6c0a96f639204900a78974891257fef520f6382f5597"
+  },
+  "elevator_scheduler/web/router.py": {
+    "source_sha256": "20276c0076d0e1a6a4a0e2ebc37ec0b93d31a5c6492c92d7d431c5f8c78fed30",
+    "release_sha256": "20276c0076d0e1a6a4a0e2ebc37ec0b93d31a5c6492c92d7d431c5f8c78fed30"
+  },
+  "elevator_scheduler/web/schemas.py": {
+    "source_sha256": "e9f231a22cc2676e82487545032df11d49b3edeb86c4469b10ad2291554d72e4",
+    "release_sha256": "e9f231a22cc2676e82487545032df11d49b3edeb86c4469b10ad2291554d72e4"
+  },
+  "elevator_scheduler/web/simulator.py": {
+    "source_sha256": "3a5b23c391a54107f31e249d9d265c8d57a000a1062bbdd5d650f8b7070f7c13",
+    "release_sha256": "3a5b23c391a54107f31e249d9d265c8d57a000a1062bbdd5d650f8b7070f7c13"
+  },
+  "elevator_scheduler/web/stats.py": {
+    "source_sha256": "7c02404d091e3d110754fae379a718c706211ca0ef3a314ff7df0b3f0a635048",
+    "release_sha256": "7c02404d091e3d110754fae379a718c706211ca0ef3a314ff7df0b3f0a635048"
+  },
+  "elevator_scheduler/web/websocket_manager.py": {
+    "source_sha256": "1e7b319a58c2892c36534acf7e2e3c3fd7533435e58165baee3af3ad156f764e",
+    "release_sha256": "1e7b319a58c2892c36534acf7e2e3c3fd7533435e58165baee3af3ad156f764e"
+  },
+  "elevator_scheduler/web/__init__.py": {
+    "source_sha256": "8055368c0e5783b07e95187d7dc8ebae0e0f6f0a7c8d16baf02cbc5330bd8a40",
+    "release_sha256": "8055368c0e5783b07e95187d7dc8ebae0e0f6f0a7c8d16baf02cbc5330bd8a40"
+  },
+  "elevator_scheduler/web/static/index.html": {
+    "source_sha256": "78880745836fa0b279969bf6156996f1357c7757fc9bbc499e57e22ef59d4873",
+    "release_sha256": "78880745836fa0b279969bf6156996f1357c7757fc9bbc499e57e22ef59d4873"
+  },
+  "elevator_scheduler/web/static/css/style.css": {
+    "source_sha256": "fdd45116f055945de11d289441afd6713065cfdca3dd50aa55e38889951f1457",
+    "release_sha256": "fdd45116f055945de11d289441afd6713065cfdca3dd50aa55e38889951f1457"
+  },
+  "elevator_scheduler/web/static/js/api.js": {
+    "source_sha256": "48a2a750d5135ee156c5b1defd9a7474a996eb116b5cb804d0668959a9f9282f",
+    "release_sha256": "48a2a750d5135ee156c5b1defd9a7474a996eb116b5cb804d0668959a9f9282f"
+  },
+  "elevator_scheduler/web/static/js/building.js": {
+    "source_sha256": "b08aee33535e8d0b6e31549399e99bc33a72f847ed71ee54570a26c4c4a6e658",
+    "release_sha256": "b08aee33535e8d0b6e31549399e99bc33a72f847ed71ee54570a26c4c4a6e658"
+  },
+  "elevator_scheduler/web/static/js/charts.js": {
+    "source_sha256": "fd142e1bcd3656cb09113b998cdfc1d1c025d5c74a098a7f3447facf70125ce8",
+    "release_sha256": "fd142e1bcd3656cb09113b998cdfc1d1c025d5c74a098a7f3447facf70125ce8"
+  },
+  "elevator_scheduler/web/static/js/constants.js": {
+    "source_sha256": "ccece472d6f1c975c54b56a8feb4d96da3acd569aad6cf692328c952150a0e51",
+    "release_sha256": "ccece472d6f1c975c54b56a8feb4d96da3acd569aad6cf692328c952150a0e51"
+  },
+  "elevator_scheduler/web/static/js/controls.js": {
+    "source_sha256": "1cfe0dd428108839cf0d4c8f7da63c0b1ea91547162f7fc167dc86e19adeb362",
+    "release_sha256": "1cfe0dd428108839cf0d4c8f7da63c0b1ea91547162f7fc167dc86e19adeb362"
+  },
+  "elevator_scheduler/web/static/js/dashboard.js": {
+    "source_sha256": "6edd98bd0f7ef4efb9456c887de174d2403b94327bcba4aeb9c99ffb40283005",
+    "release_sha256": "6edd98bd0f7ef4efb9456c887de174d2403b94327bcba4aeb9c99ffb40283005"
+  },
+  "elevator_scheduler/web/static/js/log.js": {
+    "source_sha256": "9f712b8c4b00b740a4bba9841e5b110501fa1c0dfe54027345e0707bd75bd694",
+    "release_sha256": "9f712b8c4b00b740a4bba9841e5b110501fa1c0dfe54027345e0707bd75bd694"
+  },
+  "elevator_scheduler/web/static/js/main.js": {
+    "source_sha256": "ef19f244e3aecaf7a19133fe41ac87cc6a7068888d353975fe7ebc572e157a92",
+    "release_sha256": "ef19f244e3aecaf7a19133fe41ac87cc6a7068888d353975fe7ebc572e157a92"
+  },
+  "elevator_scheduler/web/static/js/state.js": {
+    "source_sha256": "cec37422102b4e507285ecea8ce104967ced186d476703f4d3d0e738f4794882",
+    "release_sha256": "cec37422102b4e507285ecea8ce104967ced186d476703f4d3d0e738f4794882"
+  }
+}

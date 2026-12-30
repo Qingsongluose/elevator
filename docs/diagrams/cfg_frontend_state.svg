@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 680" width="700" height="680">
+
+<style>
+.terminal { fill: #e8f0fa; stroke: #4a90d9; stroke-width: 2; }
+.process { fill: #ffffff; stroke: #333; stroke-width: 1.5; }
+.decision { fill: #fef9e7; stroke: #e67e22; stroke-width: 1.5; }
+.label { fill: #1a1a1a; font-family: "Microsoft YaHei", "SimHei", sans-serif; }
+.edgelabel { fill: #666; font-family: "Microsoft YaHei", "SimHei", sans-serif; }
+</style>
+
+
+<defs>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+  <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+</marker>
+<marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+  <polygon points="0 0, 10 3.5, 0 7" fill="#4a90d9"/>
+</marker>
+</defs>
+
+<rect width="100%" height="100%" fill="white"/>
+<ellipse cx="350" cy="28" rx="70" ry="20" class="terminal"/>
+<text x="350" y="32" class="label" text-anchor="middle" font-size="11">state_snapshot到达</text>
+<rect x="200" y="70" width="300" height="45" rx="6" class="process"/>
+<text x="350.0" y="89.5" class="label" text-anchor="middle" font-size="11">updateFromSnapshot(snapshot)</text>
+<text x="350.0" y="103.5" class="label" text-anchor="middle" font-size="11">解析 elevators + waiting_queue + stats</text>
+<polygon points="350,110 440,145 350,180 260,145" class="decision"/>
+<text x="350" y="145" class="label" text-anchor="middle" font-size="11">首次渲染</text>
+<text x="350" y="160" class="label" text-anchor="middle" font-size="11">(carEl=null)?</text>
+<rect x="100" y="210" width="230" height="55" rx="6" class="process"/>
+<text x="215.0" y="227.5" class="label" text-anchor="middle" font-size="11">_createCar(no, elevator)</text>
+<text x="215.0" y="241.5" class="label" text-anchor="middle" font-size="11">创建div + 定位translateY</text>
+<text x="215.0" y="255.5" class="label" text-anchor="middle" font-size="11">transition=none(无动画)</text>
+<rect x="100" y="295" width="230" height="40" rx="6" class="process"/>
+<text x="215.0" y="312.0" class="label" text-anchor="middle" font-size="11">requestAnimationFrame:</text>
+<text x="215.0" y="326.0" class="label" text-anchor="middle" font-size="11">启用 transition=0.45s</text>
+<rect x="480" y="210" width="200" height="55" rx="6" class="process"/>
+<text x="580.0" y="234.5" class="label" text-anchor="middle" font-size="11">楼层变化?</text>
+<text x="580.0" y="248.5" class="label" text-anchor="middle" font-size="11">(对比_lastPositions)</text>
+<rect x="480" y="310" width="200" height="45" rx="6" class="process"/>
+<text x="580.0" y="329.5" class="label" text-anchor="middle" font-size="11">更新 transform:</text>
+<text x="580.0" y="343.5" class="label" text-anchor="middle" font-size="11">translateY(newY)</text>
+<rect x="200" y="395" width="300" height="45" rx="6" class="process"/>
+<text x="350.0" y="421.5" class="label" text-anchor="middle" font-size="11">更新仪表盘卡片 (楼层数字/方向/状态徽章/目标点)</text>
+<rect x="200" y="465" width="300" height="45" rx="6" class="process"/>
+<text x="350.0" y="491.5" class="label" text-anchor="middle" font-size="11">更新图表 (等待时间折线 + 楼层流量柱状)</text>
+<rect x="200" y="535" width="300" height="45" rx="6" class="process"/>
+<text x="350.0" y="561.5" class="label" text-anchor="middle" font-size="11">更新厅请求指示灯 (红/蓝光晕)</text>
+<ellipse cx="350" cy="620" rx="40" ry="20" class="terminal"/>
+<text x="350" y="624" class="label" text-anchor="middle" font-size="11">完成</text>
+<line x1="350" y1="48" x2="350" y2="70" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="350" y1="115" x2="350" y2="128" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="300" y1="145" x2="150" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="200" y="175" class="edgelabel" text-anchor="middle" font-size="11">Y</text>
+<line x1="215" y1="265" x2="215" y2="295" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="400" y1="145" x2="480" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="440" y="175" class="edgelabel" text-anchor="middle" font-size="11">N</text>
+<line x1="215" y1="335" x2="215" y2="395" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="530" y1="265" x2="530" y2="310" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="555" y="290" class="edgelabel" text-anchor="middle" font-size="11">Y</text>
+<line x1="215" y1="370" x2="350" y2="395" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="290" y="378" class="edgelabel" text-anchor="middle" font-size="11">N (跳过)</text>
+<line x1="580" y1="355" x2="500" y2="410" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="350" y1="440" x2="350" y2="465" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="350" y1="510" x2="350" y2="535" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<line x1="350" y1="580" x2="350" y2="610" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+</svg>

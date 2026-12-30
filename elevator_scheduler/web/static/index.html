@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多线程电梯调度系统 v2.0</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- ===== 顶部标题栏 ===== -->
+    <header id="app-header">
+        <div class="header-left">
+            <h1>🏢 多线程电梯调度系统</h1>
+            <span class="version-badge">v2.0</span>
+        </div>
+        <div class="header-right">
+            <span id="connection-status" class="status-dot disconnected" title="连接状态"></span>
+            <span id="clock" class="clock">--:--:--</span>
+            <button id="theme-toggle" class="icon-btn" title="切换暗色/亮色主题">🌓</button>
+        </div>
+    </header>
+
+    <!-- ===== 主布局 ===== -->
+    <div id="app-main">
+        <!-- 左侧面板：控制 + 日志 -->
+        <aside id="left-panel">
+            <!-- 控制面板 -->
+            <section id="controls-panel" class="panel">
+                <h2>🎛️ 控制面板</h2>
+
+                <!-- 厅请求区 -->
+                <div class="control-section">
+                    <h3>📞 厅外请求（Hall Request）</h3>
+                    <div class="floor-input-row">
+                        <label>楼层：</label>
+                        <input type="number" id="hall-floor" min="1" max="20" value="1" class="floor-input">
+                    </div>
+                    <div class="button-row">
+                        <button id="btn-hall-up" class="btn btn-up">🔺 上行</button>
+                        <button id="btn-hall-down" class="btn btn-down">🔻 下行</button>
+                    </div>
+                    <!-- 快速楼层选择 -->
+                    <div class="floor-grid" id="hall-floor-grid"></div>
+                </div>
+
+                <hr>
+
+                <!-- 轿厢请求区 -->
+                <div class="control-section">
+                    <h3>🛗 轿厢请求（Car Request）</h3>
+                    <div class="elevator-selector" id="car-elevator-selector"></div>
+                    <div class="floor-grid" id="car-floor-grid"></div>
+                </div>
+
+                <hr>
+
+                <!-- 预设场景 -->
+                <div class="control-section">
+                    <h3>🎬 预设场景</h3>
+                    <div class="button-row">
+                        <button id="btn-preset-morning" class="btn btn-sm">🌅 早高峰</button>
+                        <button id="btn-preset-evening" class="btn btn-sm">🌆 晚高峰</button>
+                    </div>
+                    <div class="button-row">
+                        <button id="btn-preset-random" class="btn btn-sm">🎲 随机测试</button>
+                        <button id="btn-preset-reset" class="btn btn-sm btn-reset">🔄 重置</button>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- 模拟控制区 -->
+                <div class="control-section">
+                    <h3>⚙️ 模拟控制</h3>
+                    <div class="button-row">
+                        <button id="btn-emergency" class="btn btn-danger">🚨 紧急停止</button>
+                    </div>
+                    <div class="mode-row">
+                        <label>高峰模式：</label>
+                        <select id="peak-mode-select" class="mode-select">
+                            <option value="off">关闭</option>
+                            <option value="up_rush">🌅 早高峰（上行）</option>
+                            <option value="down_rush">🌆 晚高峰（下行）</option>
+                        </select>
+                    </div>
+                    <div class="mode-row" style="margin-top:8px;">
+                        <label>速度：</label>
+                        <input type="range" id="speed-slider" min="0.1" max="2.0" step="0.05" value="0.45" class="speed-slider">
+                        <span id="speed-label" class="speed-label">0.45s</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 日志面板 -->
+            <section id="log-panel" class="panel">
+                <h2>📋 事件日志</h2>
+                <div class="log-filters">
+                    <button class="log-filter-btn active" data-filter="all">全部</button>
+                    <button class="log-filter-btn" data-filter="hall_request">厅请求</button>
+                    <button class="log-filter-btn" data-filter="car_request">轿厢请求</button>
+                    <button class="log-filter-btn" data-filter="dispatch">调度</button>
+                    <button class="log-filter-btn" data-filter="elevator_stop">停靠</button>
+                </div>
+                <div id="log-list" class="log-list"></div>
+            </section>
+        </aside>
+
+        <!-- 中间：电梯可视化 + 仪表盘 -->
+        <main id="center-panel">
+            <!-- 仪表盘 -->
+            <section id="dashboard" class="panel">
+                <h2>📊 运行状态</h2>
+                <div id="elevator-cards" class="elevator-cards"></div>
+                <div id="stats-bar" class="stats-bar"></div>
+            </section>
+
+            <!-- 电梯可视化 -->
+            <section id="building-panel" class="panel">
+                <h2>🏗️ 电梯井道可视化</h2>
+                <div id="building-view" class="building-view"></div>
+            </section>
+
+            <!-- 实时统计图表 -->
+            <section id="charts-panel" class="panel">
+                <h2>📈 实时统计图表</h2>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>⏱️ 等待时间趋势</h3>
+                        <canvas id="chart-wait-time"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>📊 楼层流量分布</h3>
+                        <canvas id="chart-floor-traffic"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===== 页脚 ===== -->
+    <footer id="app-footer">
+        <span>基于 LOOK 算法 | 代价函数调度 | 多线程并发 | 单例模式</span>
+        <span class="footer-divider">|</span>
+        <span id="footer-stats">就绪</span>
+    </footer>
+
+    <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
